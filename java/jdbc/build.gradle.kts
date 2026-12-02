@@ -51,7 +51,7 @@ dependencies {
     compileOnly("com.github.spotbugs:spotbugs-annotations:4.10.5")
 
     // Test dependencies
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.14.4")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.14.5")
     testImplementation("org.junit.jupiter:junit-jupiter-engine:5.14.4")
     testImplementation("org.junit.jupiter:junit-jupiter:5.14.4")
     testImplementation("software.amazon.awssdk:regions:2.59.7")
