@@ -18,3 +18,76 @@ pub async fn connect_with(config: &DsqlConnectOptions) -> Result<sqlx::PgConnect
         .await
         .map_err(DsqlError::ConnectionError)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{DsqlConnectOptionsBuilder, Region, SharedCredentialsProvider};
+    use aws_credential_types::Credentials;
+    use sqlx::postgres::PgConnectOptions;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+
+    const X25519_MLKEM768: u16 = 0x11ec;
+
+    /// Accepts one connection, answers the Postgres SSLRequest and returns the
+    /// named groups in the client's TLS ClientHello.
+    async fn offered_groups(listener: TcpListener) -> Vec<u16> {
+        let (mut socket, _) = listener.accept().await.unwrap();
+        let mut ssl_request = [0u8; 8];
+        socket.read_exact(&mut ssl_request).await.unwrap();
+        socket.write_all(b"S").await.unwrap();
+        let mut header = [0u8; 5];
+        socket.read_exact(&mut header).await.unwrap();
+        let mut record = vec![0u8; u16::from_be_bytes([header[3], header[4]]).into()];
+        socket.read_exact(&mut record).await.unwrap();
+        supported_groups(&record)
+    }
+
+    fn supported_groups(client_hello: &[u8]) -> Vec<u16> {
+        let u16_at =
+            |i: usize| usize::from(u16::from_be_bytes([client_hello[i], client_hello[i + 1]]));
+        // Handshake header, legacy_version and random, then session id, cipher suites and compression methods.
+        let mut pos = 4 + 2 + 32;
+        pos += 1 + usize::from(client_hello[pos]);
+        pos += 2 + u16_at(pos);
+        pos += 1 + usize::from(client_hello[pos]);
+        let end = pos + 2 + u16_at(pos);
+        pos += 2;
+        while pos < end {
+            let (ext_type, ext_len) = (u16_at(pos), u16_at(pos + 2));
+            pos += 4;
+            if ext_type == 10 {
+                return client_hello[pos + 2..pos + ext_len]
+                    .chunks(2)
+                    .map(|c| u16::from_be_bytes([c[0], c[1]]))
+                    .collect();
+            }
+            pos += ext_len;
+        }
+        Vec::new()
+    }
+
+    #[tokio::test]
+    async fn test_tls_offers_hybrid_post_quantum_key_exchange() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let credentials = Credentials::new("fake_key", "fake_secret", None, None, "test");
+        let config = DsqlConnectOptionsBuilder::default()
+            .pg_connect_options(PgConnectOptions::new().host("127.0.0.1").port(port))
+            .region(Region::new("us-east-1"))
+            .credentials_provider(SharedCredentialsProvider::new(credentials))
+            .build()
+            .unwrap();
+
+        let groups = tokio::select! {
+            groups = offered_groups(listener) => groups,
+            result = connect_with(&config) => panic!("connection ended before the TLS ClientHello: {:?}", result.err()),
+        };
+
+        assert!(
+            groups.contains(&X25519_MLKEM768),
+            "ClientHello does not offer X25519MLKEM768: {groups:04x?}"
+        );
+    }
+}
