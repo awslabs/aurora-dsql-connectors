@@ -38,7 +38,7 @@ pooling or schema detection.
 This example uses rustls-based TLS for connections and verifies that the server certificate is trusted and the hostname is valid.
 Verified TLS connections should be used where possible to ensure data security during transmission.
 
-* The connector uses rustls for TLS with ring cryptography (`tls-rustls-ring` feature)
+* The connector uses rustls for TLS with aws-lc-rs cryptography (`tls-rustls-aws-lc-rs` feature)
 * The connector enforces certificate and hostname verification (equivalent to `ssl_mode=VerifyFull`)
 * The connector automatically configures TLS parameters for Aurora DSQL connections
 * TLS is required by the connector when establishing Aurora DSQL connections

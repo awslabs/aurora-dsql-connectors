@@ -58,6 +58,10 @@ For most applications, enable both features:
 aurora-dsql-sqlx-connector = { version = "0.2.1", features = ["pool", "occ"] }
 ```
 
+### TLS
+
+The connector uses rustls with aws-lc-rs, which supports hybrid post-quantum key exchange (`X25519MLKEM768`). Don't enable `tls-rustls`, `tls-rustls-ring*` or `tls-native-tls` on your own `sqlx` dependency: sqlx then uses that TLS backend instead.
+
 ## Configuration Options
 
 These options are parsed from the connection string or set via the builder:
