@@ -31,7 +31,7 @@ mod tests {
     const X25519_MLKEM768: u16 = 0x11ec;
 
     /// Accepts one connection, answers the Postgres SSLRequest and returns the
-    /// named groups in the client's TLS ClientHello.
+    /// groups in the client's TLS ClientHello key_share extension.
     async fn offered_groups(listener: TcpListener) -> Vec<u16> {
         let (mut socket, _) = listener.accept().await.unwrap();
         let mut ssl_request = [0u8; 8];
@@ -41,10 +41,10 @@ mod tests {
         socket.read_exact(&mut header).await.unwrap();
         let mut record = vec![0u8; u16::from_be_bytes([header[3], header[4]]).into()];
         socket.read_exact(&mut record).await.unwrap();
-        supported_groups(&record)
+        key_share_groups(&record)
     }
 
-    fn supported_groups(client_hello: &[u8]) -> Vec<u16> {
+    fn key_share_groups(client_hello: &[u8]) -> Vec<u16> {
         let u16_at =
             |i: usize| usize::from(u16::from_be_bytes([client_hello[i], client_hello[i + 1]]));
         // Handshake header, legacy_version and random, then session id, cipher suites and compression methods.
@@ -57,11 +57,17 @@ mod tests {
         while pos < end {
             let (ext_type, ext_len) = (u16_at(pos), u16_at(pos + 2));
             pos += 4;
-            if ext_type == 10 {
-                return client_hello[pos + 2..pos + ext_len]
-                    .chunks(2)
-                    .map(|c| u16::from_be_bytes([c[0], c[1]]))
-                    .collect();
+            if ext_type == 51 {
+                let mut groups = Vec::new();
+                let mut share = pos + 2;
+                while share < pos + ext_len {
+                    groups.push(u16::from_be_bytes([
+                        client_hello[share],
+                        client_hello[share + 1],
+                    ]));
+                    share += 4 + u16_at(share + 2);
+                }
+                return groups;
             }
             pos += ext_len;
         }
@@ -85,9 +91,10 @@ mod tests {
             result = connect_with(&config) => panic!("connection ended before the TLS ClientHello: {:?}", result.err()),
         };
 
-        assert!(
-            groups.contains(&X25519_MLKEM768),
-            "ClientHello does not offer X25519MLKEM768: {groups:04x?}"
+        assert_eq!(
+            groups.first(),
+            Some(&X25519_MLKEM768),
+            "first key share is not X25519MLKEM768: {groups:04x?}"
         );
     }
 }
