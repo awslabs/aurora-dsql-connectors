@@ -58,7 +58,7 @@ dependencies {
 
     // Agent recommended for Java 21+ inline mocking.
     testImplementation("org.mockito:mockito-junit-jupiter:5.24.0")
-    mockitoAgent("org.mockito:mockito-core:5.24.0") { isTransitive = false }
+    mockitoAgent("org.mockito:mockito-core:5.25.0") { isTransitive = false }
 
     // Runtime dependencies for tests
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
