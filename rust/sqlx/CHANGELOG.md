@@ -1,3 +1,20 @@
+<a id="rust/sqlx/v0.2.3"></a>
+# [Aurora DSQL SQLx Connector for Rust v0.2.3 (rust/sqlx/v0.2.3)](https://github.com/awslabs/aurora-dsql-connectors/releases/tag/rust/sqlx/v0.2.3) - 2026-12-09
+
+The connector now uses rustls with the aws-lc-rs crypto provider instead of ring, so TLS connections offer hybrid post-quantum key exchange (`X25519MLKEM768`) and fall back to classical key exchange when the server doesn't support it. If your application or another dependency enables `tls-rustls`, `tls-rustls-ring*` or `tls-native-tls` on `sqlx`, sqlx uses that TLS backend instead; see the README's TLS section.
+
+### Changes since v0.2.2
+
+- feat(rust): support hybrid post-quantum key exchange by switching sqlx TLS provider to aws-lc-rs ([#1097](https://github.com/awslabs/aurora-dsql-connectors/issues/1097))
+- fix(examples): avoid interpolated search path SQL ([#969](https://github.com/awslabs/aurora-dsql-connectors/issues/969))
+- Fix broken doc links in PHP, Rust, and Go READMEs ([#776](https://github.com/awslabs/aurora-dsql-connectors/issues/776))
+
+**Full Changelog**: https://github.com/awslabs/aurora-dsql-connectors/compare/rust/sqlx/v0.2.2...rust/sqlx/v0.2.3
+
+
+[Changes][rust/sqlx/v0.2.3]
+
+
 <a id="rust/sqlx/v0.2.2"></a>
 # [Aurora DSQL SQLx Connector for Rust v0.2.2 (rust/sqlx/v0.2.2)](https://github.com/awslabs/aurora-dsql-connectors/releases/tag/rust/sqlx/v0.2.2) - 2026-07-14
 
@@ -202,6 +219,7 @@ aurora-dsql-sqlx-connector = "0.0.1"
 [Changes][rust/sqlx/v0.0.1]
 
 
+[rust/sqlx/v0.2.3]: https://github.com/awslabs/aurora-dsql-connectors/compare/rust/sqlx/v0.2.2...rust/sqlx/v0.2.3
 [rust/sqlx/v0.2.2]: https://github.com/awslabs/aurora-dsql-connectors/compare/rust/sqlx/v0.2.1...rust/sqlx/v0.2.2
 [rust/sqlx/v0.2.1]: https://github.com/awslabs/aurora-dsql-connectors/compare/rust/sqlx/v0.2.0...rust/sqlx/v0.2.1
 [rust/sqlx/v0.2.0]: https://github.com/awslabs/aurora-dsql-connectors/compare/rust/sqlx/v0.1.3...rust/sqlx/v0.2.0
