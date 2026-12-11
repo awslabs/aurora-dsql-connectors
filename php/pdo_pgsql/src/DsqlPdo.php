@@ -32,7 +32,7 @@ class DsqlPdo extends \PDO
     public function __construct(
         string $dsn,
         ?string $username = null,
-        ?string $password = null,
+        #[\SensitiveParameter] ?string $password = null,
         ?array $options = null,
         private readonly int $occMaxRetries = 0,
         private readonly ?LoggerInterface $logger = null,
