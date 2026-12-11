@@ -63,6 +63,14 @@ Verified SSL connections should be used where possible to ensure data security d
 * You must have an Aurora DSQL cluster. For information about creating an Aurora DSQL cluster, see the
   [Getting started with Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/getting-started.html)
   guide.
+* Amazon Root CA 1 in `~/.postgresql/root.crt` (on Windows, `%APPDATA%\postgresql\root.crt`). The example uses `sslmode=verify-full`, so libpq verifies the server certificate against this file:
+
+  ```bash
+  mkdir -p ~/.postgresql
+  curl -sS https://www.amazontrust.com/repository/AmazonRootCA1.pem >> ~/.postgresql/root.crt
+  ```
+
+  Without it, connecting fails with `root certificate file ".../.postgresql/root.crt" does not exist`. To use your operating system's certificates instead, see [Configuring SSL/TLS certificates for Aurora DSQL connections](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/configure-root-certificates.html).
 * If connecting as a non-admin user, ensure the user is linked to an IAM role and is granted access to the `myschema`
   schema. See the
   [Using database roles with IAM roles](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/using-database-and-iam-roles.html)
