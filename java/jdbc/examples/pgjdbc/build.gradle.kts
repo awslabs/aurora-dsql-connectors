@@ -15,7 +15,7 @@ application {
 group = "software.amazon.dsql.examples"
 version = "1.0-SNAPSHOT"
 
-val connectorVersion: String = providers.environmentVariable("CONNECTOR_VERSION").getOrElse("1.4.0")
+val connectorVersion: String = providers.environmentVariable("CONNECTOR_VERSION").getOrElse("1.5.1")
 
 repositories {
     if (providers.environmentVariable("USE_MAVEN_LOCAL").isPresent) {
