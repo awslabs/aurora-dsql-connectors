@@ -23,6 +23,31 @@ class DsqlPdoTest extends TestCase
         );
     }
 
+    // --- constructor ---
+
+    public function testPasswordIsRedactedFromExceptionTrace(): void
+    {
+        $previous = ini_set('zend.exception_ignore_args', '0');
+        try {
+            new DsqlPdo('invalid-driver:host=localhost', 'admin', 'secret-auth-token');
+            $this->fail('Expected PDOException');
+        } catch (\PDOException $e) {
+            $frame = null;
+            foreach ($e->getTrace() as $f) {
+                if (($f['class'] ?? null) === DsqlPdo::class && $f['function'] === '__construct') {
+                    $frame = $f;
+                    break;
+                }
+            }
+            $this->assertNotNull($frame, 'DsqlPdo::__construct frame not found in trace');
+            $this->assertInstanceOf(\SensitiveParameterValue::class, $frame['args'][2]);
+            $this->assertStringNotContainsString('secret-auth-token', $e->getTraceAsString());
+            $this->assertStringNotContainsString('secret-auth-token', print_r($e->getTrace(), true));
+        } finally {
+            ini_set('zend.exception_ignore_args', $previous === false ? '1' : $previous);
+        }
+    }
+
     // --- transaction() success path ---
 
     public function testTransactionCommitsOnSuccess(): void
