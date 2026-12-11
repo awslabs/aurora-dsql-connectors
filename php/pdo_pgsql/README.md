@@ -22,6 +22,14 @@ A PHP connector for Amazon Aurora DSQL that wraps [PDO_PGSQL](https://www.php.ne
 - `ext-pdo_pgsql` extension
 - AWS credentials configured (see [Credentials Resolution](#credentials-resolution) below)
 - An Aurora DSQL cluster
+- Amazon Root CA 1 in `~/.postgresql/root.crt` (on Windows, `%APPDATA%\postgresql\root.crt`). The connector uses `sslmode=verify-full`, so libpq verifies the server certificate against this file:
+
+  ```bash
+  mkdir -p ~/.postgresql
+  curl -sS https://www.amazontrust.com/repository/AmazonRootCA1.pem >> ~/.postgresql/root.crt
+  ```
+
+  Without it, connecting fails with `root certificate file ".../.postgresql/root.crt" does not exist`. To use your operating system's certificates instead, see [Configuring SSL/TLS certificates for Aurora DSQL connections](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/configure-root-certificates.html).
 
 For information about creating an Aurora DSQL cluster, see the [Getting started with Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/getting-started.html) guide.
 
