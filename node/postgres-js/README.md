@@ -125,7 +125,6 @@ const sql = AuroraDSQLPostgres({
   
   // Standard Postgres.js options
   max: 20,                              // Connection pool size
-  ssl: { rejectUnauthorized: false }    // SSL configuration
 });
 ```
 
