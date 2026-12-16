@@ -16,7 +16,7 @@ tasks.withType<JavaCompile> {
 
 dependencies {
     testImplementation(project(":"))
-    testImplementation("software.amazon.awssdk:auth:2.59.7")
+    testImplementation("software.amazon.awssdk:auth:2.60.4")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.14.5")
     testRuntimeOnly("org.junit.platform:junit-platform-console-standalone:1.14.5")
