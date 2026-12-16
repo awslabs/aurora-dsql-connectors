@@ -180,6 +180,13 @@ where
 /// Connection behavior:
 /// - `PgPool`: Fresh connection per retry attempt
 /// - `PgConnection`: Reuses same connection per retry
+///
+/// Call this on a pool or on a connection with no open transaction. A
+/// `Transaction` derefs to `PgConnection`, but calling this method through it
+/// makes sqlx start a savepoint, not a new transaction, so only the
+/// savepoint block would be retried. A savepoint can't recover from an OCC
+/// conflict or serialization failure (SQLSTATE 40001); the whole transaction
+/// must be rolled back and retried.
 #[async_trait::async_trait]
 pub trait OCCRetryExt {
     /// Execute a closure within a transaction, retrying on OCC errors.

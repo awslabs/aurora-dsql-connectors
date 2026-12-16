@@ -17,7 +17,11 @@
 //   - Maximum 10 MiB data size per transaction
 //   - Maximum 5 minute transaction duration
 //
-// DSQL does not support SAVEPOINT (partial rollbacks are not available).
+// DSQL supports SAVEPOINT, RELEASE SAVEPOINT, and ROLLBACK TO SAVEPOINT inside an
+// explicit transaction block. In pgx, calling Begin on a pgx.Tx creates a savepoint.
+// A savepoint can't recover from an OCC conflict or serialization failure (SQLSTATE
+// 40001): roll back and retry the whole transaction, as occretry.WithRetry does.
+// Rows undone by ROLLBACK TO SAVEPOINT don't count toward the row limit.
 package transaction
 
 import (

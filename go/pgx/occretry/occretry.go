@@ -35,6 +35,11 @@ import (
 
 // Beginner is an interface for types that can begin a database transaction.
 // *pgxpool.Pool satisfies this interface.
+//
+// A pgx.Tx also satisfies this interface, but its Begin creates a savepoint
+// inside the open transaction rather than a new transaction. Don't pass a
+// pgx.Tx to the retry helpers: a savepoint can't recover from an OCC conflict,
+// so the whole transaction must be rolled back and retried.
 type Beginner interface {
 	Begin(ctx context.Context) (pgx.Tx, error)
 }
@@ -220,6 +225,12 @@ func ExecWithRetry(ctx context.Context, execer Execer, config Config, sql string
 // It begins a transaction, calls fn with the transaction, and commits on success.
 // If an OCC error occurs at any point, the transaction is rolled back and retried
 // with exponential backoff.
+//
+// Pass a pool or connection, not a pgx.Tx. Begin on a pgx.Tx creates a
+// savepoint, and rolling back to a savepoint doesn't recover from an OCC
+// conflict or serialization failure (SQLSTATE 40001). The outermost
+// transaction must be retried. fn may use savepoints (tx.Begin) for other
+// errors, but should return OCC errors so the whole transaction is retried.
 //
 // Example:
 //
