@@ -83,6 +83,8 @@ type retryDB struct {
 
 // New creates a [DB] that wraps the given pool with automatic OCC retry.
 // The pool is typically a *pgxpool.Pool created via dsql.NewPool.
+// Don't pass a pgx.Tx: WithTransaction would then retry a savepoint inside
+// the open transaction, and a savepoint can't recover from an OCC conflict.
 //
 // Example:
 //
