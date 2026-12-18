@@ -1,3 +1,23 @@
+<a id="go/pgx/v0.6.0"></a>
+# [Aurora DSQL Connector for Go pgx v0.6.0 (go/pgx/v0.6.0)](https://github.com/awslabs/aurora-dsql-connectors/releases/tag/go/pgx/v0.6.0) - 2026-12-18
+
+## What's Changed
+
+### Breaking Changes
+- The connector now requires Go 1.25.0 or later (was 1.24.0), and pgx v5.13.0 (was v5.8.0).
+
+### Bug Fixes
+- `occretry` fills in omitted backoff settings and rejects invalid ones before calling your operation. Backoff waits under 4 ns no longer panic, and an already-canceled context skips the wait. ([#815](https://github.com/awslabs/aurora-dsql-connectors/issues/815))
+
+### Other
+- Dependency updates.
+
+**Full Changelog**: https://github.com/awslabs/aurora-dsql-connectors/compare/go/pgx/v0.5.0...go/pgx/v0.6.0
+
+
+[Changes][go/pgx/v0.6.0]
+
+
 <a id="go/pgx/v0.5.0"></a>
 # [Aurora DSQL Connector for Go pgx v0.5.0 (go/pgx/v0.5.0)](https://github.com/awslabs/aurora-dsql-connectors/releases/tag/go/pgx/v0.5.0) - 2026-09-04
 
@@ -160,6 +180,7 @@ _Tagged on 2026-01-20. This GitHub Release was added later._
 [Changes][go/pgx/v0.1.1]
 
 
+[go/pgx/v0.6.0]: https://github.com/awslabs/aurora-dsql-connectors/compare/go/pgx/v0.5.0...go/pgx/v0.6.0
 [go/pgx/v0.5.0]: https://github.com/awslabs/aurora-dsql-connectors/compare/go/pgx/v0.4.0...go/pgx/v0.5.0
 [go/pgx/v0.4.0]: https://github.com/awslabs/aurora-dsql-connectors/compare/go/pgx/v0.3.0...go/pgx/v0.4.0
 [go/pgx/v0.3.0]: https://github.com/awslabs/aurora-dsql-connectors/compare/go/pgx/v0.2.0...go/pgx/v0.3.0
