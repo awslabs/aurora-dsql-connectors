@@ -10,7 +10,7 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "@aws/aurora-dsql-node-postgres-connector": "^0.1.9",
+    "@aws/aurora-dsql-node-postgres-connector": "^0.1.10",
     "pg": "^8.23.1"
   },
   "devDependencies": {
