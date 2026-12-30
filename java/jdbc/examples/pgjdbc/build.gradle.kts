@@ -15,8 +15,6 @@ application {
 group = "software.amazon.dsql.examples"
 version = "1.0-SNAPSHOT"
 
-val connectorVersion: String = providers.environmentVariable("CONNECTOR_VERSION").getOrElse("1.4.0")
-
 repositories {
     if (providers.environmentVariable("USE_MAVEN_LOCAL").isPresent) {
         mavenLocal()
@@ -26,11 +24,19 @@ repositories {
 
 dependencies {
     implementation("com.zaxxer:HikariCP:7.1.0")
-    implementation("software.amazon.dsql:aurora-dsql-jdbc-connector:$connectorVersion")
+    implementation("software.amazon.dsql:aurora-dsql-jdbc-connector:1.5.1")
 
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+// Keep the connector version in the coordinate above, where Dependabot can bump it.
+// CI sets CONNECTOR_VERSION to test the example against the local connector build.
+providers.environmentVariable("CONNECTOR_VERSION").orNull?.let { connectorVersion ->
+    configurations.all {
+        resolutionStrategy.force("software.amazon.dsql:aurora-dsql-jdbc-connector:$connectorVersion")
+    }
 }
 
 tasks.test {
