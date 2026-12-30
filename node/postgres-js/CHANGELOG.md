@@ -1,3 +1,24 @@
+<a id="node/postgres-js/v0.4.0"></a>
+# [Aurora DSQL Connector for Postgres.js v0.4.0 (node/postgres-js/v0.4.0)](https://github.com/awslabs/aurora-dsql-connectors/releases/tag/node/postgres-js/v0.4.0) - 2026-12-18
+
+## What's Changed
+
+### New Features
+- Support Postgres.js 4, alongside Postgres.js 3.4.7 and later 3.x. To load Postgres.js 4 from CommonJS, use Node.js 20.19+ or 22.12+. ([#993](https://github.com/awslabs/aurora-dsql-connectors/issues/993))
+
+### Bug Fixes
+- With `connectionCheck: true`, WebSocket queries no longer hang when several Postgres messages share one frame or one message is split across frames. ([#841](https://github.com/awslabs/aurora-dsql-connectors/issues/841))
+
+### Other
+- Dependency updates.
+
+### Full Changelog
+https://github.com/awslabs/aurora-dsql-connectors/compare/node/postgres-js/v0.3.1...node/postgres-js/v0.4.0
+
+
+[Changes][node/postgres-js/v0.4.0]
+
+
 <a id="node/postgres-js/v0.3.1"></a>
 # [Aurora DSQL Connector for Postgres.js v0.3.1 (node/postgres-js/v0.3.1)](https://github.com/awslabs/aurora-dsql-connectors/releases/tag/node/postgres-js/v0.3.1) - 2026-09-21
 
@@ -200,6 +221,7 @@ Initial release of Aurora DSQL Connector for Postgres.js
 [Changes][node/postgres-js/v0.1.0]
 
 
+[node/postgres-js/v0.4.0]: https://github.com/awslabs/aurora-dsql-connectors/compare/node/postgres-js/v0.3.1...node/postgres-js/v0.4.0
 [node/postgres-js/v0.3.1]: https://github.com/awslabs/aurora-dsql-connectors/compare/node/postgres-js/v0.3.0...node/postgres-js/v0.3.1
 [node/postgres-js/v0.3.0]: https://github.com/awslabs/aurora-dsql-connectors/compare/node/postgres-js/v0.2.1...node/postgres-js/v0.3.0
 [node/postgres-js/v0.2.1]: https://github.com/awslabs/aurora-dsql-connectors/compare/node/postgres-js/v0.2.0...node/postgres-js/v0.2.1
