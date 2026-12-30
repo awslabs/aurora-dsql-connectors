@@ -1,3 +1,21 @@
+<a id="node/node-postgres/v0.1.10"></a>
+# [Aurora DSQL Connector for node-postgres v0.1.10 (node/node-postgres/v0.1.10)](https://github.com/awslabs/aurora-dsql-connectors/releases/tag/node/node-postgres/v0.1.10) - 2026-12-18
+
+## What's Changed
+
+### Bug Fixes
+- `AuroraDSQLClient.connect()` is now typed like pg's `Client.connect()`: it returns `Promise<Client>`, or `void` when given a callback. Only the type declarations change. ([#873](https://github.com/awslabs/aurora-dsql-connectors/issues/873))
+
+### Other
+- Build and dependency updates, including TypeScript 6 support in the build ([#872](https://github.com/awslabs/aurora-dsql-connectors/issues/872)).
+
+### Full Changelog
+https://github.com/awslabs/aurora-dsql-connectors/compare/node/node-postgres/v0.1.9...node/node-postgres/v0.1.10
+
+
+[Changes][node/node-postgres/v0.1.10]
+
+
 <a id="node/node-postgres/v0.1.9"></a>
 # [Aurora DSQL Connector for node-postgres v0.1.9 (node/node-postgres/v0.1.9)](https://github.com/awslabs/aurora-dsql-connectors/releases/tag/node/node-postgres/v0.1.9) - 2026-05-18
 
@@ -240,6 +258,7 @@ Initial release of the Aurora DSQL Connector for node-postgres
 [Changes][node/node-postgres/v0.1.0]
 
 
+[node/node-postgres/v0.1.10]: https://github.com/awslabs/aurora-dsql-connectors/compare/node/node-postgres/v0.1.9...node/node-postgres/v0.1.10
 [node/node-postgres/v0.1.9]: https://github.com/awslabs/aurora-dsql-connectors/compare/node/node-postgres/v0.1.8...node/node-postgres/v0.1.9
 [node/node-postgres/v0.1.8]: https://github.com/awslabs/aurora-dsql-connectors/compare/node/node-postgres/v0.1.7...node/node-postgres/v0.1.8
 [node/node-postgres/v0.1.7]: https://github.com/awslabs/aurora-dsql-connectors/compare/node/node-postgres/v0.1.6...node/node-postgres/v0.1.7
