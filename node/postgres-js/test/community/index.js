@@ -220,7 +220,7 @@ t('Transaction rolls back', async () => {
   return [0, (await sql`select a from test`).count, await sql`drop table test`]
 })
 
-nt('Transaction throws on uncaught savepoint', async () => {
+t('Transaction throws on uncaught savepoint', async () => {
   await sql`create table test (a int)`
 
   return ['fail', (await sql.begin(async sql => {
@@ -232,7 +232,7 @@ nt('Transaction throws on uncaught savepoint', async () => {
   }).catch((err) => err.message)), await sql`drop table test`]
 })
 
-nt('Transaction throws on uncaught named savepoint', async () => {
+t('Transaction throws on uncaught named savepoint', async () => {
   await sql`create table test (a int)`
 
   return ['fail', (await sql.begin(async sql => {
@@ -244,7 +244,7 @@ nt('Transaction throws on uncaught named savepoint', async () => {
   }).catch(() => 'fail')), await sql`drop table test`]
 })
 
-nt('Transaction succeeds on caught savepoint', async () => {
+t('Transaction succeeds on caught savepoint', async () => {
   await sql`create table test (a int)`
   await sql.begin(async sql => {
     await sql`insert into test values(1)`
@@ -258,7 +258,7 @@ nt('Transaction succeeds on caught savepoint', async () => {
   return ['2', (await sql`select count(1) from test`)[0].count, await sql`drop table test`]
 })
 
-nt('Savepoint returns Result', async () => {
+t('Savepoint returns Result', async () => {
   let result
   await sql.begin(async sql => {
     result = await sql.savepoint(sql =>
@@ -340,7 +340,7 @@ t('Transactions array', async () => {
   ])).map(x => x.count).join(''), await sql`drop table test`]
 })
 
-nt('Transaction waits', async () => {
+t('Transaction waits', async () => {
   await sql`create table test (a int)`
   await sql.begin(async sql => {
     await sql`insert into test values(1)`
