@@ -167,14 +167,18 @@ When omitted, the connector applies DSQL-specific defaults:
 - `MaxConnIdleTime`: 10 minutes
 
 All other fields use pgxpool defaults. To customize, create a config via
-`pgxpool.ParseConfig` and override the fields you need:
+`pgxpool.ParseConfig` and override the fields you need. If you leave
+`MaxConnLifetime` or `MaxConnIdleTime` at the values `pgxpool.ParseConfig` fills
+in (1 hour for `MaxConnLifetime` and 30 minutes for `MaxConnIdleTime`), the
+connector still applies the defaults above. To keep pgxpool's values, set them in
+the connection string, for example `pgxpool.ParseConfig("pool_max_conn_lifetime=1h")`.
 
 ```go
 poolCfg, _ := pgxpool.ParseConfig("")
 poolCfg.MaxConns = 20
 poolCfg.MinConns = 5
-poolCfg.MaxConnLifetime = time.Hour
-poolCfg.MaxConnIdleTime = 30 * time.Minute
+poolCfg.MaxConnLifetime = 50 * time.Minute
+poolCfg.MaxConnIdleTime = 5 * time.Minute
 poolCfg.MaxConnLifetimeJitter = 5 * time.Minute
 poolCfg.HealthCheckPeriod = time.Minute
 
